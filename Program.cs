@@ -1,27 +1,50 @@
-﻿// using System.Collections.Generic;
-// Dictionary<string, int> frequencies = new Dictionary<string, int>();
+﻿HashSet<string> excludedWords = new HashSet<string> { "и", "в", "на" };
+System.Console.Write("Слово для добавления в исключения");
+string a = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+if (excludedWords.Add(a))
+{
+    Console.WriteLine("Исключение добавлено");
+}
+else{
+    Console.WriteLine("Такое исключение уже есть");}
+System.Console.Write("Слово для удаления из исключений");
+string b = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+if (excludedWords.Remove(b))
+{
+    Console.WriteLine("Исключение удалено");
+}
+else
+{
+    Console.WriteLine("Такого исключения нет");
+}
 
-// frequencies.Add("код", 2);
-// frequencies.Add("тест", 1);
+   Console.Write("Введите текст: ");
+   string text = Console.ReadLine() ?? "";
 
-// Console.WriteLine(frequencies.Count);
-// Console.WriteLine(frequencies["код"]);
-// frequencies["код"] = 3;
-// frequencies["план"] = 1;
+   string[] words = text.ToLowerInvariant()
+       .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+Dictionary<string, int> dict = new Dictionary<string, int>();
+for (int i = 0; i < words.Length; i++)
+{
+    if (!excludedWords.Contains(words[i]))
+    {
+    AddWord(dict, words[i]);;
+    }
+}
+Console.WriteLine($"Исходная строка: [{text}]");
+Console.WriteLine($"Всего слов: {words.Length}");
+Console.WriteLine($"Пропущено слов: {words.Length - SumFrequencies(dict) }");
+Console.WriteLine($"Учтено слов: {SumFrequencies(dict)}");
+Console.WriteLine($"Разных учтённых слов: {dict.Count}");
+Console.WriteLine("Частоты слов:");
+PrintFrequencies(dict);
 
-// Console.WriteLine(frequencies["код"]);
-// Console.WriteLine(frequencies.Count);
-// Dictionary<string, int> repeated = new Dictionary<string, int>();
-// repeated.Add("код", 1);
-
-// repeated["код"] = 2;
-// Console.WriteLine(repeated["код"]);
-// Dictionary<string, int> lookup = new Dictionary<string, int>
-// {
-//     { "код", 2 },
-//     { "тест", 1 }
-// };
-using System.Runtime.InteropServices;
+Console.Write("Слово для поиска: ");
+string d = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+if (dict.TryGetValue(d, out int found))
+    Console.WriteLine($"Количество вхождений: {found}");
+else
+    Console.WriteLine("Слово не найдено");
 
 void PrintFrequencies(Dictionary<string, int> frequencies)
 {
@@ -37,66 +60,9 @@ void PrintFrequencies(Dictionary<string, int> frequencies)
     }
 }
 
-// Dictionary<string, int> checkedWords = new Dictionary<string, int>
-// {
-//     { "код", 2 }
-// };
-// if (checkedWords.TryGetValue("код", out int count))
-// {
-//     Console.WriteLine($"Найдено: {count}");
-// }
-// else
-// {
-//     Console.WriteLine("Слово не найдено");
-// }
-// HashSet<string> uniqueWords = new HashSet<string>();
-
-// Console.WriteLine(uniqueWords.Add("код"));
-// Console.WriteLine(uniqueWords.Add("тест"));
-// Console.WriteLine(uniqueWords.Add("код"));
-// Console.WriteLine(uniqueWords.Count);
-// Console.WriteLine(uniqueWords.Contains("код"));
-// Console.WriteLine(uniqueWords.Contains("план"));
-// Console.WriteLine(uniqueWords.Remove("тест"));
-// Console.WriteLine(uniqueWords.Remove("план"));
-// Console.WriteLine(uniqueWords.Count);
-// uniqueWords.Clear();
-// Console.WriteLine(uniqueWords.Count);
-
-// string[] words = { "код", "код", "тест" };
-// HashSet<string> unique = new HashSet<string>(words);
-
-// Console.WriteLine($"Всего слов: {words.Length}");
-// Console.WriteLine($"Разных слов: {unique.Count}");
-
-// void AddWord(Dictionary<string, int> frequencies, string word)
-// {
-//     if (frequencies.TryGetValue(word, out int count))
-//     {
-//         frequencies[word] = count + 1;
-//     }
-//     else
-//     {
-//         frequencies.Add(word, 1);
-//     }
-// }
-
-Dictionary<string, int> testFrequencies = new Dictionary<string, int>();
-// AddWord(testFrequencies, "код");
-// AddWord(testFrequencies, "тест");
-// AddWord(testFrequencies, "код");
 
 
-// int SumFrequencies(Dictionary<string, int> frequencies)
-// {
-//     int c = 0;
-//     for (int i = 0; i < frequencies.Count+1; i++)
-//     {
-//         c += i;
-//     }
-//     return c;
-// }
-// Console.WriteLine(SumFrequencies(testFrequencies));
+
 void AddWord(Dictionary<string, int> frequencies, string word)
 {
     if (frequencies.TryGetValue(word, out int count))
@@ -108,6 +74,33 @@ void AddWord(Dictionary<string, int> frequencies, string word)
         frequencies.Add(word, 1);
     }
 }
-AddWord(testFrequencies, "код");
-AddWord(testFrequencies, "тест");
-AddWord(testFrequencies, "код");
+
+
+
+
+int SumFrequencies(Dictionary<string, int> frequencies)
+{
+    int sum = 0;
+    foreach (KeyValuePair<string, int> entry in frequencies)
+        sum += entry.Value;
+    return sum;
+}
+
+
+
+Dictionary<string, int> test = new Dictionary<string, int>();
+
+Console.WriteLine(SumFrequencies(test));
+PrintFrequencies(test);
+
+AddWord(test, "код");
+AddWord(test, "код");
+AddWord(test, "тест");
+
+Console.WriteLine(test.Count);
+Console.WriteLine(test["код"]);
+Console.WriteLine(SumFrequencies(test));
+Console.WriteLine(test.ContainsKey("план"));
+
+
+
